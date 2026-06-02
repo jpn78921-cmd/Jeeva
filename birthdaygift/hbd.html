@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Sky Animation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
+    position:relative;
+
+    background:linear-gradient(to bottom,#87ceeb,#dff6ff);
+}
+
+/* Floating Clouds */
+
+.cloud{
+    position:absolute;
+    width:170px;
+    height:60px;
+    background:white;
+    border-radius:50px;
+
+    animation:cloudFloat linear infinite;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.cloud::before{
+    content:"";
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-30px;
+    left:20px;
+}
+
+.cloud::after{
+    content:"";
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-45px;
+    right:20px;
+}
+
+/* Cloud Animation */
+
+@keyframes cloudFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    100%{
+        transform:translateY(-140vh);
+    }
+}
+
+/* HOT AIR BALLOON */
+
+.balloon{
+    position:absolute;
+
+    width:130px;
+    height:170px;
+
+    bottom:-300px;
+
+    opacity:0;
+
+    animation:balloonUp 10s linear forwards;
+
+    cursor:pointer;
+
+    will-change:transform;
+}
+
+/* Balloon Body */
+
+.balloon-top{
+    position:absolute;
+
+    width:130px;
+    height:130px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ff3b3b 0%,
+    #ff3b3b 20%,
+    #ffd93b 20%,
+    #ffd93b 40%,
+    #ff6b00 40%,
+    #ff6b00 60%,
+    #ffd93b 60%,
+    #ffd93b 80%,
+    #ff3b3b 80%
+    );
+
+    box-shadow:0 15px 25px rgba(0,0,0,0.2);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Number */
+
+.number{
+    color:white;
+    font-size:55px;
+    font-weight:bold;
+    z-index:10;
+}
+
+/* Balloon Basket */
+
+.basket{
+    position:absolute;
+
+    width:38px;
+    height:32px;
+
+    background:#8b5a2b;
+
+    bottom:0;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:0 0 8px 8px;
+}
+
+/* Ropes */
+
+.rope1,
+.rope2{
+    position:absolute;
+
+    width:2px;
+    height:15px;
+
+    background:#555;
+
+    bottom:30px;
+}
+
+.rope1{
+    left:42%;
+    transform:rotate(10deg);
+}
+
+.rope2{
+    right:42%;
+    transform:rotate(-10deg);
+}
+
+/* Balloon Float */
+
+@keyframes balloonUp{
+
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-160vh);
+        opacity:1;
+    }
+}
+
+/* Balloon Pop */
+
+.pop .balloon-top{
+    animation:popBalloon 0.4s ease forwards;
+}
+
+@keyframes popBalloon{
+
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1.8);
+        opacity:0;
+    }
+}
+
+/* Number Float */
+
+.float-number{
+    animation:numberFloat 4s linear forwards;
+}
+
+@keyframes numberFloat{
+
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-130vh);
+        opacity:1;
+    }
+}
+
+/* Greeting Card */
+
+.card{
+    position:absolute;
+
+    left:50%;
+    transform:translateX(-50%);
+
+    bottom:-400px;
+
+    width:360px;
+    height:240px;
+
+    background:white;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    transition:0.6s;
+
+    cursor:pointer;
+}
+
+/* Card Float */
+
+.showCard{
+    animation:cardFloat 1s ease forwards;
+}
+
+@keyframes cardFloat{
+
+    0%{
+        bottom:-400px;
+        opacity:0;
+    }
+
+    100%{
+        bottom:50%;
+        transform:translate(-50%,50%);
+        opacity:1;
+    }
+}
+
+/* Card Open */
+
+.opened{
+    width:400px;
+    height:360px;
+
+    background:
+    linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+/* Card Text */
+
+.card h4{
+    color:#ff4081;
+    font-size:45px;
+}
+
+.card p.firstchild{
+    margin-top:10px;
+    color:#666;
+}
+
+.wish{
+    display:none;
+
+    padding:20px;
+    text-align:center;
+
+    color:white;
+
+    animation:fadeIn 1s ease;
+}
+
+.wish h1{
+    margin-bottom:15px;
+}
+
+.wish p.firstchild{
+    display: none;
+}
+
+.wish p{
+    color:white;
+    line-height:1.5;
+}
+
+/* Fade */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* FALLING EFFECT */
+
+.fall{
+    animation:fallDown 3s ease forwards;
+}
+
+@keyframes fallDown{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(120vh) rotate(25deg);
+        opacity:0;
+    }
+}
+
+/* CUTE MESSAGE */
+
+.cute-message{
+    position:absolute;
+
+    font-size:24px;
+    font-weight:bold;
+
+    color:#ff4081;
+
+    text-shadow:
+    0 4px 10px rgba(0,0,0,0.15);
+
+    animation:messageFloat 4s ease forwards;
+
+    pointer-events:none;
+}
+
+@keyframes messageFloat{
+
+    0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+    }
+
+    20%{
+        transform:translateY(-20px) scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-180px) scale(1.1);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CLOUDS -->
+
+<div class="cloud" style="left:5%; bottom:-100px; animation-duration:18s;"></div>
+
+<div class="cloud" style="left:35%; bottom:-250px; animation-duration:22s;"></div>
+
+<div class="cloud" style="left:70%; bottom:-180px; animation-duration:20s;"></div>
+
+<div class="cloud" style="left:50%; bottom:-350px; animation-duration:24s;"></div>
+
+<!-- HOT AIR BALLOONS -->
+
+<div class="balloon" style="left:15%; animation-delay:0s;">
+
+    <div class="balloon-top">
+        <div class="number">3</div>
+    </div>
+
+    <div class="rope1"></div>
+    <div class="rope2"></div>
+
+    <div class="basket"></div>
+
+</div>
+
+<div class="balloon" style="left:43%; animation-delay:2s;">
+
+    <div class="balloon-top">
+        <div class="number">2</div>
+    </div>
+
+    <div class="rope1"></div>
+    <div class="rope2"></div>
+
+    <div class="basket"></div>
+
+</div>
+
+<div class="balloon" style="left:70%; animation-delay:4s;">
+
+    <div class="balloon-top">
+        <div class="number">1</div>
+    </div>
+
+    <div class="rope1"></div>
+    <div class="rope2"></div>
+
+    <div class="basket"></div>
+
+</div>
+
+<!-- GREETING CARD -->
+
+<div class="card" id="card">
+
+    <h4>🍼 22 🍼</h4>
+
+    <p class="firstchild">Chotu hits double two 🤣</p>
+
+    <div class="wish" id="wish">
+
+        <h1>🎉 Happy Birthday 🎉</h1>
+
+        <p>
+            22 years done, still waiting for the 
+            ‘tall update’ 😂 May your life be 
+            filled with happiness, adventure, 
+            laughter and endless success ❤️
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const balloons = document.querySelectorAll(".balloon");
+
+balloons.forEach(balloon => {
+
+    balloon.addEventListener("mouseenter", () => {
+
+        /* POP */
+
+        balloon.classList.add("pop");
+
+        /* FLOAT NUMBER */
+
+        const number = balloon.querySelector(".number");
+        number.classList.add("float-number");
+
+        /* FALL BASKET + ROPES */
+
+        const basket = balloon.querySelector(".basket");
+        const rope1 = balloon.querySelector(".rope1");
+        const rope2 = balloon.querySelector(".rope2");
+
+        basket.classList.add("fall");
+        rope1.classList.add("fall");
+        rope2.classList.add("fall");
+
+        /* RANDOM CUTE MESSAGE */
+
+        const messages = [
+            "🎂 Happy Birthday 🎂",
+            "😎 Have Fun 😎",
+            "💖 Stay Happy 💖",
+            "🫵🏻 Chotu ",
+            "🎁 Best Wishes 🎁"
+        ];
+
+        const msg = document.createElement("div");
+
+        msg.classList.add("cute-message");
+
+        msg.innerText =
+        messages[Math.floor(Math.random()*messages.length)];
+
+        /* POSITION */
+
+        const rect = balloon.getBoundingClientRect();
+
+        msg.style.left = rect.left + "px";
+        msg.style.top = rect.top + "px";
+
+        document.body.appendChild(msg);
+
+        /* REMOVE MESSAGE */
+
+        setTimeout(()=>{
+
+            msg.remove();
+
+        },4000);
+
+    });
+
+});
+
+
+/* Show Card */
+
+setTimeout(() => {
+
+    document.getElementById("card")
+    .classList.add("showCard");
+
+}, 10000);
+
+
+/* Open Card */
+
+const card = document.getElementById("card");
+const wish = document.getElementById("wish");
+
+card.addEventListener("dblclick", () => {
+
+    card.classList.add("opened");
+
+    wish.style.display = "block";
+
+});
+
+
+/* Mobile Double Tap */
+
+let lastTap = 0;
+
+card.addEventListener("touchend", function(){
+
+    const currentTime = new Date().getTime();
+
+    const tapLength = currentTime - lastTap;
+
+    if(tapLength < 500 && tapLength > 0){
+
+        card.classList.add("opened");
+
+        wish.style.display = "block";
+    }
+
+    lastTap = currentTime;
+
+});
+
+</script>
+
+</body>
+</html>

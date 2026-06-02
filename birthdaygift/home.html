@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Jeevan realm</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+      <div class="container">
+    <h1>😎 FYI 😎</h1>
+
+    <p>
+      Can I officially become your favorite birthday gift today?
+    </p>
+
+    <div id="countdown"></div>
+
+
+<!--<script>
+
+const targetDate = new Date("June 3, 2026 00:00:00").getTime();
+
+const timer = setInterval(function(){
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) 
+    / (1000 * 60 * 60));
+
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) 
+    / (1000 * 60));
+
+    const seconds = Math.floor((distance % (1000 * 60)) 
+    / 1000);
+
+    document.getElementById("countdown").innerHTML =
+    days + "d " +
+    hours + "h " +
+    minutes + "m " +
+    seconds + "s ";
+
+    if(distance < 0){
+        clearInterval(timer);
+
+        document.getElementById("countdown").innerHTML =
+        "🎂 The Day Has Arrived!";
+    }
+
+}, 1000);
+
+</script>-->
+
+
+    <button onclick="goToNoPage()">
+      Yes
+    </button>
+
+    <button class="no-button">
+      No
+    </button>
+
+  </div>
+
+  <script>
+    function showMessage(){
+      alert("Have an amazing birthday and enjoy your day! 🎈");
+    }
+    function goToNoPage(){
+    window.location.href = "hbd.html";
+    }
+    const button = document.querySelector(".no-button");
+    const container = document.querySelector(".container");
+
+    button.addEventListener("mouseover", () => {
+
+    const maxX = container.clientWidth - button.offsetWidth;
+    const maxY = container.clientHeight - button.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.position = "absolute";
+    button.style.left = `${x}px`;
+    button.style.top = `${y}px`;
+  });
+  </script>
+  </div>
+</script>
+
+</body>
+
+</html>
